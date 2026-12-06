@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحقق من شهادة نسب — Titan Loft</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:-apple-system,system-ui,"Segoe UI",Tahoma,sans-serif;background:#F5F0E6;color:#1B1F33;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:20px}
+header{background:#1E3480;color:#FFFCF6;border-radius:20px;padding:18px 20px;position:relative;overflow:hidden}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#D6DCF0}
+.card{background:#FFFCF6;border:1px solid #E4DCCB;border-radius:18px;padding:16px;margin-top:14px}
+.ok{color:#1f7f57;font-weight:700}.bad{color:#c9383d;font-weight:700}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.kv b{color:#5E5A4E;font-weight:500}
+h2{font-size:17px;color:#1E3480;margin:0 0 8px}
+.gen{margin-top:10px}.gen h3{font-size:14px;color:#5E5A4E;margin:6px 0}
+.birds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.b{border:1px solid #E4DCCB;border-radius:12px;padding:8px 10px;background:#fff;font-size:14px}.b strong{display:block}
+.b.none{color:#8a8576;background:#EFE8DA}
+small{color:#5E5A4E}.en{direction:ltr;text-align:left}
+</style></head>
+<body><main>
+<header><h1>التحقق من شهادة نسب</h1><p>Pedigree certificate check — Titan Loft</p></header>
+<div id="out" class="card">جاري التحقق…</div>
+<div class="card"><small>هذه الصفحة تعرض نسخة الشهادة كما حُفظت وقت إصدارها، ولا يمكن تعديلها بعد الإصدار. البيانات مدخلة من المربي وعلى مسؤوليته؛ تيتان أداة تسجيل فقط ولا يتحقق من صحة النسب أو شهادات DNA.</small>
+<p class="en"><small>This page shows the certificate as it was saved when issued; it cannot be changed afterwards. The data was entered by the breeder, who is responsible for it. Titan is a record-keeping tool only and does not verify pedigrees or DNA certificates.</small></p></div>
+</main>
+<script>
+(function () {
+  var out = document.getElementById('out');
+  var id = (location.hash || '').replace('#', '').trim().toUpperCase();
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function val(v) { if (!v) return null; if ('stringValue' in v) return v.stringValue; if ('nullValue' in v) return null; if ('integerValue' in v) return Number(v.integerValue);
+    if ('timestampValue' in v) return v.timestampValue;
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(val);
+    if ('mapValue' in v) { var o = {}, f = v.mapValue.fields || {}; for (var k in f) o[k] = val(f[k]); return o; } return null; }
+  if (!/^[A-HJ-NP-Z2-9]{10}$/.test(id)) { out.innerHTML = '<p class="bad">رقم الشهادة غير صحيح.</p><p class="en bad">Invalid certificate number.</p>'; return; }
+  var url = 'https://firestore.googleapis.com/v1/projects/titan-loft/databases/(default)/documents/certs/' + id + '?key=AIzaSyBV4YSayi09jpHBLPxPK7xyr9q2Pn-BYoQ';
+  fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.fields) { out.innerHTML = '<p class="bad">ما لقينا شهادة بهذا الرقم (' + esc(id) + '). ربما حذفها المربي.</p><p class="en bad">No certificate found with this number.</p>'; return; }
+    var d = val({ mapValue: { fields: j.fields } });
+    var gens = ['g0', 'g1', 'g2', 'g3'].map(function (k) { return (d.tree && d.tree[k]) || []; });
+    var heads = ['الطير', 'الأب والأم', 'الأجداد', 'أجداد الأب والأم'];
+    var b = gens[0][0] || {};
+    var html = '<p class="ok">✓ شهادة صادرة من تطبيق تيتان — Issued with Titan Loft</p>' +
+      '<div class="kv"><b>رقم الشهادة</b><span>' + esc(d.id) + '</span><b>تاريخ الإصدار</b><span>' + esc(d.issued) + '</span>' +
+      '<b>اللوفت</b><span>' + esc(d.farm || '—') + '</span><b>المربي</b><span>' + esc(d.breeder || '—') + '</span></div>' +
+      '<h2 style="margin-top:14px">' + esc(b.ring) + (b.name ? ' • ' + esc(b.name) : '') + '</h2>' +
+      '<div class="kv"><b>السلالة</b><span>' + esc(b.breed || '—') + '</span><b>لون الريش</b><span>' + esc(b.feather || '—') + '</span>' +
+      '<b>تاريخ الفقس</b><span>' + esc(b.hatch || '—') + '</span><b>الحجل الرسمي</b><span>' + esc(b.official || '—') + '</span></div>';
+    for (var g = 1; g < 4; g++) {
+      html += '<div class="gen"><h3>' + heads[g] + '</h3><div class="birds">' + gens[g].map(function (a) {
+        return a ? '<div class="b"><strong>' + esc(a.ring) + '</strong>' + esc(a.breed || '') + (a.feather ? ' • ' + esc(a.feather) : '') + '</div>' : '<div class="b none">غير معروف</div>';
+      }).join('') + '</div></div>';
+    }
+    out.innerHTML = html;
+  }).catch(function () { out.innerHTML = '<p class="bad">تعذّر الاتصال، حاول مرة ثانية.</p>'; });
+})();
+</script>
+</body></html>
