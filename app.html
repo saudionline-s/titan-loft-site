@@ -1,53 +1,100 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تيتان — تطبيق إدارة لوفت الحمام</title>
-<meta name="description" content="تيتان: سجّل حمامك بالحجل، الأنساب ٤ أجيال، البيض والفقس، الأدوية والتذكيرات، وحساب للعامل بلغته.">
+<meta name="description" content="تيتان: ودّع دفتر الحمام الورق. سجّل كل طير بحجله وأبوه وأمه، شجرة النسب، البيض والفقس، الأدوية، ومفوّض يسجّل بلغته. مجاني لـ10 أزواج.">
 <meta name="apple-itunes-app" content="app-id=6839354638">
+<meta name="theme-color" content="#34507F">
+<meta property="og:title" content="تيتان — دفتر الحمام في جوالك">
+<meta property="og:description" content="كل طير بحجله وأبوه وأمه، وشجرة النسب بضغطة. مجاني لـ10 أزواج.">
+<meta property="og:image" content="https://saudionline-s.github.io/titan-loft-site/store/feature-1024x500.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="store/web/icon-192.png">
+<link rel="preload" as="image" href="store/web/shot-3.webp">
 <style>
-body{font-family:-apple-system,system-ui,"Segoe UI","Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","Noto Sans Bengali",sans-serif;margin:0;color:#1b2440;background:#f4f6fb;line-height:1.8}
-.wrap{max-width:560px;margin:0 auto;padding:28px 20px 40px;text-align:center}
-h1{color:#1d3580;font-size:30px;margin:8px 0 4px}
-.sub{font-size:18px;margin:0 0 22px}
-.btn{display:inline-block;background:#111;color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:14px 30px;border-radius:14px}
-.note{font-size:14px;color:#5a6480;margin-top:10px}
-ul{text-align:start;background:#fff;border-radius:16px;padding:18px 34px;margin:26px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+:root{--navy:#34507F;--gold:#D8B56F;--cream:#F6F3EC;--ink:#1f2a40;--muted:#5d6678}
+*{box-sizing:border-box}
+body{font-family:-apple-system,system-ui,"Segoe UI","Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","Noto Sans Bengali",sans-serif;margin:0;color:var(--ink);background:var(--cream);line-height:1.75}
+.wrap{max-width:560px;margin:0 auto;padding:24px 18px 110px;text-align:center}
+.top{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.top img{width:56px;height:56px;border-radius:13px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.top b{font-size:22px;color:var(--navy)}
+h1{color:var(--navy);font-size:30px;line-height:1.35;margin:14px 0 6px}
+.sub{font-size:18px;margin:0 0 18px;color:var(--ink)}
+.btn{display:inline-block;background:#000;color:#fff;text-decoration:none;font-size:19px;font-weight:700;padding:14px 30px;border-radius:14px;min-width:240px}
+.btn:active{opacity:.85}
+.price{display:inline-block;margin-top:12px;font-size:14px;color:var(--navy);background:#fff;border:1px solid var(--gold);border-radius:999px;padding:5px 14px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.andr{display:none;background:#fff8e6;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 14px;margin:24px -18px 6px;-webkit-overflow-scrolling:touch}
+.shots img{flex:0 0 auto;width:62%;max-width:260px;height:auto;border-radius:18px;scroll-snap-align:center;box-shadow:0 4px 14px rgba(0,0,0,.12);background:var(--navy)}
+.hint{font-size:12px;color:var(--muted);margin:0 0 8px}
+ul{text-align:start;background:#fff;border-radius:16px;padding:16px 32px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 li{margin:6px 0}
-footer{font-size:13px;color:#7a839c}
-footer a{color:#1d3580}
-.langs{margin-top:14px;font-size:13px}
+li::marker{color:var(--gold)}
+.faq{text-align:start;background:#fff;border-radius:16px;padding:6px 18px;margin:0 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.faq p{margin:10px 0}
+.faq b{color:var(--navy)}
+footer{font-size:13px;color:#7a839c;margin-top:22px}
+footer a{color:var(--navy)}
+.langs{margin-top:12px;font-size:13px}
 .langs select{font-size:14px;padding:4px 8px;border-radius:8px;border:1px solid #cfd5e3;background:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(246,243,236,.96);border-top:1px solid #e4dccb;padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .btn{font-size:17px;padding:12px 26px;min-width:0;width:100%;max-width:420px}
 </style></head>
 <body><div class="wrap">
-<h1>تيتان Titan Loft</h1>
-<p class="sub" data-k="sub">لوفتك كله في جوالك: الحمام، الأنساب، الفقس، والعامل.</p>
-<a class="btn store" href="https://apps.apple.com/app/id6839354638" data-k="btn">حمّل من App Store</a>
+<div class="top"><img src="store/web/icon-192.webp" alt="" width="56" height="56"><b>تيتان · Titan Loft</b></div>
+<p class="andr" id="andr" data-k="andr">تيتان متوفر الحين للآيفون، ونسخة الأندرويد جاية قريب.</p>
+<h1 data-k="hl">ودّع دفتر الحمام الورق</h1>
+<p class="sub" data-k="sub">كل طير بحجله وأبوه وأمه وخانته، وشجرة النسب بضغطة.</p>
+<a class="btn store" id="cta" href="https://apps.apple.com/app/id6839354638" data-k="btn">حمّل من App Store</a>
+<div><span class="price" data-k="price">مجاني لـ10 أزواج • النسخة الكاملة بدفعة وحدة، بدون اشتراك</span></div>
 <p class="note" data-k="note">للآيفون — التحميل مجاني</p>
+
+<div class="shots" dir="rtl">
+<img src="store/web/shot-3.webp" width="540" height="1170" alt="نسب كل طير لأربعة أجيال">
+<img src="store/web/shot-5.webp" width="540" height="1170" alt="البيض والفقس بتنبيهات" loading="lazy">
+<img src="store/web/shot-1.webp" width="540" height="1170" alt="لوفتك كامل في جوالك" loading="lazy">
+<img src="store/web/shot-2.webp" width="540" height="1170" alt="توقع ألوان الفراخ قبل التزويج" loading="lazy">
+<img src="store/web/shot-4.webp" width="540" height="1170" alt="شهادة نسب برمز QR للتحقق" loading="lazy">
+<img src="store/web/shot-6.webp" width="540" height="1170" alt="كمية العلف بضغطة" loading="lazy">
+</div>
+<p class="hint">⟵ ⟶</p>
+
 <ul>
 <li data-k="l1">سجّل كل طير بالحجل واللون والخانة</li>
 <li data-k="l2">شجرة الأنساب، وتنبيه قبل تزويج الأقارب</li>
 <li data-k="l3">البيض والفقس والوزن، والأدوية مع تذكيرات</li>
-<li data-k="l4">حساب للعامل يشوف التطبيق بلغته</li>
+<li data-k="l4">مفوّضك يسجّل الفقس والأدوية بلغته، وما يشوف حساباتك</li>
+<li data-k="l6">مصاريف وإيرادات اللوفت كل شهر</li>
 <li data-k="l5">يشتغل بدون إنترنت</li>
 </ul>
+
+<div class="faq">
+<p><b data-k="q1">فيه اشتراك شهري؟</b><br><span data-k="a1">لا. مجاني لمحكر واحد و10 أزواج، والنسخة الكاملة تدفعها مرة وحدة.</span></p>
+<p><b data-k="q2">المفوّض يشوف حساباتي؟</b><br><span data-k="a2">لا. الحسابات يشوفها صاحب اللوفت بس.</span></p>
+</div>
+
 <a class="btn store" href="https://apps.apple.com/app/id6839354638" data-k="btn2">حمّل تيتان الحين</a>
 <footer><p><a href="index.html" data-k="support">الدعم</a> · <a href="privacy.html" data-k="privacy">سياسة الخصوصية</a></p>
 <div class="langs"><select id="lang" aria-label="Language"></select></div></footer>
 </div>
+<div class="bar" id="bar"><a class="btn store" href="https://apps.apple.com/app/id6839354638" data-k="btn2">حمّل تيتان الحين</a></div>
 <script>
 var T={
-ar:{n:'العربية',dir:'rtl',title:'تيتان — تطبيق إدارة لوفت الحمام',sub:'لوفتك كله في جوالك: الحمام، الأنساب، الفقس، والعامل.',btn:'حمّل من App Store',note:'للآيفون — التحميل مجاني',l1:'سجّل كل طير بالحجل واللون والخانة',l2:'شجرة الأنساب، وتنبيه قبل تزويج الأقارب',l3:'البيض والفقس والوزن، والأدوية مع تذكيرات',l4:'حساب للعامل يشوف التطبيق بلغته',l5:'يشتغل بدون إنترنت',btn2:'حمّل تيتان الحين',support:'الدعم',privacy:'سياسة الخصوصية'},
-en:{n:'English',title:'Titan — Pigeon loft manager',sub:'Your whole loft in your pocket: birds, pedigrees, hatching and your helper.',btn:'Download on the App Store',note:'For iPhone — free download',l1:'Log every bird by ring number, color and nest box',l2:'Pedigree tree, with a warning before pairing relatives',l3:'Eggs, hatching, weights and medicines with reminders',l4:'A helper account that shows the app in their language',l5:'Works offline',btn2:'Get Titan now',support:'Support',privacy:'Privacy policy'},
-tr:{n:'Türkçe',title:'Titan — Güvercin kümesi yönetimi',sub:'Tüm kümesin cebinde: kuşlar, soy kütüğü, çıkım ve yardımcın.',btn:'App Store’dan indir',note:'iPhone için — ücretsiz',l1:'Her kuşu halka numarası, renk ve gözle kaydet',l2:'Soy ağacı ve akraba eşleşmeden önce uyarı',l3:'Yumurta, çıkım, tartım ve hatırlatmalı ilaçlar',l4:'Uygulamayı kendi dilinde gören yardımcı hesabı',l5:'İnternetsiz çalışır',btn2:'Titan’ı şimdi indir',support:'Destek',privacy:'Gizlilik politikası'},
-es:{n:'Español',title:'Titan — Gestión de palomares',sub:'Todo tu palomar en tu bolsillo: aves, pedigríes, nacimientos y tu ayudante.',btn:'Descárgalo en el App Store',note:'Para iPhone — descarga gratuita',l1:'Registra cada ave por anilla, color y nido',l2:'Árbol genealógico y aviso antes de cruzar parientes',l3:'Huevos, nacimientos, pesos y medicinas con recordatorios',l4:'Cuenta de ayudante que ve la app en su idioma',l5:'Funciona sin internet',btn2:'Consigue Titan ahora',support:'Soporte',privacy:'Política de privacidad'},
-pt:{n:'Português',title:'Titan — Gestão de pombais',sub:'Seu pombal inteiro no bolso: aves, pedigrees, eclosões e seu ajudante.',btn:'Baixe na App Store',note:'Para iPhone — download grátis',l1:'Registre cada ave por anilha, cor e ninho',l2:'Árvore genealógica e aviso antes de cruzar parentes',l3:'Ovos, eclosões, pesos e remédios com lembretes',l4:'Conta de ajudante que vê o app no idioma dele',l5:'Funciona sem internet',btn2:'Baixe o Titan agora',support:'Suporte',privacy:'Política de privacidade'},
-fr:{n:'Français',title:'Titan — Gestion de pigeonnier',sub:'Tout ton pigeonnier dans ta poche : oiseaux, pedigrees, éclosions et ton aide.',btn:'Télécharger dans l’App Store',note:'Pour iPhone — téléchargement gratuit',l1:'Enregistre chaque oiseau par bague, couleur et case',l2:'Arbre généalogique et alerte avant d’accoupler des parents',l3:'Œufs, éclosions, pesées et traitements avec rappels',l4:'Un compte aide qui voit l’app dans sa langue',l5:'Fonctionne hors ligne',btn2:'Obtenir Titan',support:'Assistance',privacy:'Confidentialité'},
-de:{n:'Deutsch',title:'Titan — Taubenschlag-Verwaltung',sub:'Dein ganzer Schlag in der Tasche: Tauben, Stammbäume, Schlupf und dein Helfer.',btn:'Laden im App Store',note:'Für iPhone — kostenloser Download',l1:'Jede Taube nach Ring, Farbe und Zelle erfassen',l2:'Stammbaum und Warnung vor Verpaarung Verwandter',l3:'Eier, Schlupf, Gewicht und Medikamente mit Erinnerungen',l4:'Helfer-Konto, das die App in seiner Sprache zeigt',l5:'Funktioniert offline',btn2:'Titan jetzt laden',support:'Support',privacy:'Datenschutz'},
-nl:{n:'Nederlands',title:'Titan — Duivenhokbeheer',sub:'Je hele hok in je broekzak: duiven, stambomen, uitkomst en je helper.',btn:'Download in de App Store',note:'Voor iPhone — gratis download',l1:'Registreer elke duif op ring, kleur en bak',l2:'Stamboom en waarschuwing voor het koppelen van familie',l3:'Eieren, uitkomst, gewicht en medicijnen met herinneringen',l4:'Helperaccount dat de app in zijn eigen taal toont',l5:'Werkt offline',btn2:'Download Titan nu',support:'Support',privacy:'Privacybeleid'},
-id:{n:'Bahasa Indonesia',title:'Titan — Manajemen kandang merpati',sub:'Seluruh kandangmu di saku: burung, silsilah, penetasan dan pembantumu.',btn:'Unduh di App Store',note:'Untuk iPhone — gratis',l1:'Catat tiap burung dengan nomor ring, warna dan sarang',l2:'Pohon silsilah dan peringatan sebelum menjodohkan kerabat',l3:'Telur, penetasan, berat dan obat dengan pengingat',l4:'Akun pembantu yang menampilkan aplikasi dalam bahasanya',l5:'Bisa tanpa internet',btn2:'Unduh Titan sekarang',support:'Bantuan',privacy:'Kebijakan privasi'},
-ur:{n:'اردو',dir:'rtl',title:'ٹائٹن — کبوتر لافٹ مینیجر',sub:'آپ کا پورا لافٹ آپ کی جیب میں: پرندے، شجرہ نسب، بچے اور آپ کا مددگار۔',btn:'App Store سے ڈاؤن لوڈ کریں',note:'آئی فون کے لیے — مفت',l1:'ہر پرندہ چھلے کے نمبر، رنگ اور خانے سے درج کریں',l2:'شجرہ نسب، اور رشتہ داروں کا جوڑا بنانے سے پہلے انتباہ',l3:'انڈے، بچے، وزن اور یاد دہانی کے ساتھ دوائیں',l4:'مددگار کا اکاؤنٹ جو ایپ اس کی زبان میں دکھائے',l5:'انٹرنیٹ کے بغیر چلتا ہے',btn2:'ابھی ٹائٹن حاصل کریں',support:'مدد',privacy:'رازداری کی پالیسی'},
-fa:{n:'فارسی',dir:'rtl',title:'تیتان — مدیریت کبوترخانه',sub:'کل کبوترخانه‌ات در جیبت: پرنده‌ها، شجره‌نامه، جوجه‌کشی و دستیارت.',btn:'دانلود از App Store',note:'برای آیفون — رایگان',l1:'هر پرنده را با شماره پابند، رنگ و لانه ثبت کن',l2:'شجره‌نامه و هشدار پیش از جفت کردن خویشاوندان',l3:'تخم، جوجه‌کشی، وزن و دارو با یادآور',l4:'حساب دستیار که برنامه را به زبان خودش می‌بیند',l5:'بدون اینترنت کار می‌کند',btn2:'همین حالا تیتان را بگیر',support:'پشتیبانی',privacy:'حریم خصوصی'},
-hi:{n:'हिन्दी',title:'टाइटन — कबूतर लॉफ्ट मैनेजर',sub:'आपका पूरा लॉफ्ट आपकी जेब में: पक्षी, वंशावली, चूज़े और आपका सहायक।',btn:'App Store से डाउनलोड करें',note:'iPhone के लिए — मुफ़्त',l1:'हर पक्षी को छल्ले के नंबर, रंग और खाने से दर्ज करें',l2:'वंश वृक्ष, और रिश्तेदारों की जोड़ी से पहले चेतावनी',l3:'अंडे, चूज़े, वज़न और रिमाइंडर के साथ दवाइयाँ',l4:'सहायक का खाता जो ऐप उसकी भाषा में दिखाए',l5:'बिना इंटरनेट के चलता है',btn2:'अभी टाइटन पाएँ',support:'सहायता',privacy:'गोपनीयता नीति'},
-bn:{n:'বাংলা',title:'টাইটান — কবুতর লফট ম্যানেজার',sub:'আপনার পুরো লফট আপনার পকেটে: পাখি, বংশতালিকা, বাচ্চা ফোটানো আর আপনার সহকারী।',btn:'App Store থেকে ডাউনলোড করুন',note:'iPhone-এর জন্য — বিনামূল্যে',l1:'প্রতিটি পাখি রিং নম্বর, রং আর খোপ দিয়ে লিখুন',l2:'বংশবৃক্ষ, আর আত্মীয় জোড়া দেওয়ার আগে সতর্কতা',l3:'ডিম, বাচ্চা, ওজন আর রিমাইন্ডারসহ ওষুধ',l4:'সহকারীর অ্যাকাউন্ট, যা অ্যাপ তার ভাষায় দেখায়',l5:'ইন্টারনেট ছাড়াই চলে',btn2:'এখনই টাইটান নিন',support:'সহায়তা',privacy:'গোপনীয়তা নীতি'}
+ar:{n:'العربية',dir:'rtl',title:'تيتان — تطبيق إدارة لوفت الحمام',hl:'ودّع دفتر الحمام الورق',sub:'كل طير بحجله وأبوه وأمه وخانته، وشجرة النسب بضغطة.',btn:'حمّل من App Store',price:'مجاني لـ10 أزواج • النسخة الكاملة بدفعة وحدة، بدون اشتراك',note:'للآيفون — التحميل مجاني',l1:'سجّل كل طير بالحجل واللون والخانة',l2:'شجرة الأنساب، وتنبيه قبل تزويج الأقارب',l3:'البيض والفقس والوزن، والأدوية مع تذكيرات',l4:'مفوّضك يسجّل الفقس والأدوية بلغته، وما يشوف حساباتك',l6:'مصاريف وإيرادات اللوفت كل شهر',l5:'يشتغل بدون إنترنت',q1:'فيه اشتراك شهري؟',a1:'لا. مجاني لمحكر واحد و10 أزواج، والنسخة الكاملة تدفعها مرة وحدة.',q2:'المفوّض يشوف حساباتي؟',a2:'لا. الحسابات يشوفها صاحب اللوفت بس.',andr:'تيتان متوفر الحين للآيفون، ونسخة الأندرويد جاية قريب.',btn2:'حمّل تيتان الحين',support:'الدعم',privacy:'سياسة الخصوصية'},
+en:{n:'English',title:'Titan — Pigeon loft manager',hl:'Ditch the paper loft notebook',sub:'Every bird by ring with its father, mother and nest box, and its pedigree one tap away.',btn:'Download on the App Store',price:'Free for 10 pairs • Full version is a one-time purchase, no subscription',note:'For iPhone — free download',l1:'Log every bird by ring number, color and nest box',l2:'Pedigree tree, with a warning before pairing relatives',l3:'Eggs, hatching, weights and medicines with reminders',l4:'Your helper logs hatches and medicines in their own language and never sees your accounts',l6:'Monthly income and expenses for the loft',l5:'Works offline',q1:'Is there a subscription?',a1:'No. Free for one loft and 10 pairs; the full version is paid once.',q2:'Can my helper see my accounts?',a2:'No. Only the loft owner sees the accounts.',andr:'Titan is on iPhone now. The Android version is coming soon.',btn2:'Get Titan now',support:'Support',privacy:'Privacy policy'},
+tr:{n:'Türkçe',title:'Titan — Güvercin kümesi yönetimi',hl:'Kâğıt kümes defterine veda et',sub:'Her kuş halkası, annesi, babası ve gözüyle kayıtlı; soy ağacı tek dokunuşta.',btn:'App Store’dan indir',price:'10 çift ücretsiz • Tam sürüm tek seferlik, abonelik yok',note:'iPhone için — ücretsiz',l1:'Her kuşu halka numarası, renk ve gözle kaydet',l2:'Soy ağacı ve akraba eşleşmeden önce uyarı',l3:'Yumurta, çıkım, tartım ve hatırlatmalı ilaçlar',l4:'Yardımcın çıkımı ve ilaçları kendi dilinde kaydeder, hesaplarını görmez',l6:'Kümesin aylık gelir ve giderleri',l5:'İnternetsiz çalışır',q1:'Abonelik var mı?',a1:'Hayır. Bir kümes ve 10 çift ücretsiz; tam sürüm bir kez ödenir.',q2:'Yardımcım hesaplarımı görür mü?',a2:'Hayır. Hesapları yalnızca kümes sahibi görür.',andr:'Titan şu an iPhone’da. Android sürümü yakında.',btn2:'Titan’ı şimdi indir',support:'Destek',privacy:'Gizlilik politikası'},
+es:{n:'Español',title:'Titan — Gestión de palomares',hl:'Olvida el cuaderno de papel',sub:'Cada ave con su anilla, padre, madre y nido, y su pedigrí a un toque.',btn:'Descárgalo en el App Store',price:'Gratis para 10 parejas • Versión completa con pago único, sin suscripción',note:'Para iPhone — descarga gratuita',l1:'Registra cada ave por anilla, color y nido',l2:'Árbol genealógico y aviso antes de cruzar parientes',l3:'Huevos, nacimientos, pesos y medicinas con recordatorios',l4:'Tu ayudante registra nacimientos y medicinas en su idioma y no ve tus cuentas',l6:'Ingresos y gastos mensuales del palomar',l5:'Funciona sin internet',q1:'¿Hay suscripción?',a1:'No. Gratis para un palomar y 10 parejas; la versión completa se paga una vez.',q2:'¿Mi ayudante ve mis cuentas?',a2:'No. Solo el dueño del palomar ve las cuentas.',andr:'Titan ya está en iPhone. La versión para Android llega pronto.',btn2:'Consigue Titan ahora',support:'Soporte',privacy:'Política de privacidad'},
+pt:{n:'Português',title:'Titan — Gestão de pombais',hl:'Adeus ao caderno de papel',sub:'Cada ave com anilha, pai, mãe e ninho, e o pedigree a um toque.',btn:'Baixe na App Store',price:'Grátis para 10 casais • Versão completa com pagamento único, sem assinatura',note:'Para iPhone — download grátis',l1:'Registre cada ave por anilha, cor e ninho',l2:'Árvore genealógica e aviso antes de cruzar parentes',l3:'Ovos, eclosões, pesos e remédios com lembretes',l4:'Seu ajudante registra eclosões e remédios no idioma dele e não vê suas contas',l6:'Receitas e despesas mensais do pombal',l5:'Funciona sem internet',q1:'Tem assinatura?',a1:'Não. Grátis para um pombal e 10 casais; a versão completa é paga uma vez.',q2:'Meu ajudante vê minhas contas?',a2:'Não. Só o dono do pombal vê as contas.',andr:'O Titan já está no iPhone. A versão Android chega em breve.',btn2:'Baixe o Titan agora',support:'Suporte',privacy:'Política de privacidade'},
+fr:{n:'Français',title:'Titan — Gestion de pigeonnier',hl:'Adieu le carnet papier',sub:'Chaque oiseau avec sa bague, son père, sa mère et sa case, et son pedigree en un geste.',btn:'Télécharger dans l’App Store',price:'Gratuit pour 10 couples • Version complète en achat unique, sans abonnement',note:'Pour iPhone — téléchargement gratuit',l1:'Enregistre chaque oiseau par bague, couleur et case',l2:'Arbre généalogique et alerte avant d’accoupler des parents',l3:'Œufs, éclosions, pesées et traitements avec rappels',l4:'Ton aide note éclosions et traitements dans sa langue et ne voit pas tes comptes',l6:'Recettes et dépenses mensuelles du pigeonnier',l5:'Fonctionne hors ligne',q1:'Y a-t-il un abonnement ?',a1:'Non. Gratuit pour un pigeonnier et 10 couples ; la version complète se paie une fois.',q2:'Mon aide voit-il mes comptes ?',a2:'Non. Seul le propriétaire voit les comptes.',andr:'Titan est sur iPhone. La version Android arrive bientôt.',btn2:'Obtenir Titan',support:'Assistance',privacy:'Confidentialité'},
+de:{n:'Deutsch',title:'Titan — Taubenschlag-Verwaltung',hl:'Schluss mit dem Papierbuch',sub:'Jede Taube mit Ring, Vater, Mutter und Zelle, der Stammbaum mit einem Tipp.',btn:'Laden im App Store',price:'Kostenlos für 10 Paare • Vollversion einmalig, kein Abo',note:'Für iPhone — kostenloser Download',l1:'Jede Taube nach Ring, Farbe und Zelle erfassen',l2:'Stammbaum und Warnung vor Verpaarung Verwandter',l3:'Eier, Schlupf, Gewicht und Medikamente mit Erinnerungen',l4:'Dein Helfer erfasst Schlupf und Medikamente in seiner Sprache und sieht deine Finanzen nicht',l6:'Monatliche Einnahmen und Ausgaben des Schlags',l5:'Funktioniert offline',q1:'Gibt es ein Abo?',a1:'Nein. Kostenlos für einen Schlag und 10 Paare; die Vollversion zahlst du einmal.',q2:'Sieht mein Helfer meine Finanzen?',a2:'Nein. Nur der Besitzer sieht die Finanzen.',andr:'Titan gibt es jetzt für iPhone. Die Android-Version kommt bald.',btn2:'Titan jetzt laden',support:'Support',privacy:'Datenschutz'},
+nl:{n:'Nederlands',title:'Titan — Duivenhokbeheer',hl:'Weg met het papieren schrift',sub:'Elke duif met ring, vader, moeder en bak, en de stamboom met één tik.',btn:'Download in de App Store',price:'Gratis voor 10 koppels • Volledige versie eenmalig, geen abonnement',note:'Voor iPhone — gratis download',l1:'Registreer elke duif op ring, kleur en bak',l2:'Stamboom en waarschuwing voor het koppelen van familie',l3:'Eieren, uitkomst, gewicht en medicijnen met herinneringen',l4:'Je helper registreert uitkomst en medicijnen in zijn taal en ziet je financiën niet',l6:'Maandelijkse inkomsten en uitgaven van het hok',l5:'Werkt offline',q1:'Is er een abonnement?',a1:'Nee. Gratis voor één hok en 10 koppels; de volledige versie betaal je één keer.',q2:'Ziet mijn helper mijn financiën?',a2:'Nee. Alleen de eigenaar ziet de financiën.',andr:'Titan is er nu voor iPhone. De Android-versie komt binnenkort.',btn2:'Download Titan nu',support:'Support',privacy:'Privacybeleid'},
+id:{n:'Bahasa Indonesia',title:'Titan — Manajemen kandang merpati',hl:'Tinggalkan buku catatan kertas',sub:'Setiap burung dengan ring, induk jantan, betina dan sarangnya, silsilah sekali sentuh.',btn:'Unduh di App Store',price:'Gratis untuk 10 pasang • Versi lengkap sekali bayar, tanpa langganan',note:'Untuk iPhone — gratis',l1:'Catat tiap burung dengan nomor ring, warna dan sarang',l2:'Pohon silsilah dan peringatan sebelum menjodohkan kerabat',l3:'Telur, penetasan, berat dan obat dengan pengingat',l4:'Pembantumu mencatat penetasan dan obat dalam bahasanya dan tidak melihat keuanganmu',l6:'Pemasukan dan pengeluaran bulanan kandang',l5:'Bisa tanpa internet',q1:'Apakah ada langganan?',a1:'Tidak. Gratis untuk satu kandang dan 10 pasang; versi lengkap dibayar sekali.',q2:'Apakah pembantuku melihat keuanganku?',a2:'Tidak. Hanya pemilik kandang yang melihat keuangan.',andr:'Titan sudah ada di iPhone. Versi Android segera hadir.',btn2:'Unduh Titan sekarang',support:'Bantuan',privacy:'Kebijakan privasi'},
+ur:{n:'اردو',dir:'rtl',title:'ٹائٹن — کبوتر لافٹ مینیجر',hl:'کاغذی رجسٹر کو الوداع کہیں',sub:'ہر پرندہ چھلے، ماں، باپ اور خانے کے ساتھ، اور شجرہ ایک ٹچ پر۔',btn:'App Store سے ڈاؤن لوڈ کریں',price:'10 جوڑے مفت • مکمل ورژن ایک بار کی ادائیگی، کوئی سبسکرپشن نہیں',note:'آئی فون کے لیے — مفت',l1:'ہر پرندہ چھلے کے نمبر، رنگ اور خانے سے درج کریں',l2:'شجرہ نسب، اور رشتہ داروں کا جوڑا بنانے سے پہلے انتباہ',l3:'انڈے، بچے، وزن اور یاد دہانی کے ساتھ دوائیں',l4:'آپ کا مددگار بچے اور دوائیں اپنی زبان میں درج کرتا ہے اور آپ کا حساب نہیں دیکھتا',l6:'لافٹ کی ماہانہ آمدنی اور خرچ',l5:'انٹرنیٹ کے بغیر چلتا ہے',q1:'کیا سبسکرپشن ہے؟',a1:'نہیں۔ ایک لافٹ اور 10 جوڑے مفت؛ مکمل ورژن ایک بار خریدیں۔',q2:'کیا مددگار میرا حساب دیکھ سکتا ہے؟',a2:'نہیں۔ حساب صرف لافٹ کا مالک دیکھتا ہے۔',andr:'ٹائٹن ابھی آئی فون پر ہے۔ اینڈرائیڈ ورژن جلد آ رہا ہے۔',btn2:'ابھی ٹائٹن حاصل کریں',support:'مدد',privacy:'رازداری کی پالیسی'},
+fa:{n:'فارسی',dir:'rtl',title:'تیتان — مدیریت کبوترخانه',hl:'دفترچه کاغذی را کنار بگذار',sub:'هر پرنده با پابند، پدر، مادر و لانه‌اش، و شجره‌نامه با یک لمس.',btn:'دانلود از App Store',price:'رایگان برای ۱۰ جفت • نسخه کامل با یک بار پرداخت، بدون اشتراک',note:'برای آیفون — رایگان',l1:'هر پرنده را با شماره پابند، رنگ و لانه ثبت کن',l2:'شجره‌نامه و هشدار پیش از جفت کردن خویشاوندان',l3:'تخم، جوجه‌کشی، وزن و دارو با یادآور',l4:'دستیارت جوجه‌کشی و دارو را به زبان خودش ثبت می‌کند و حساب‌هایت را نمی‌بیند',l6:'درآمد و هزینه ماهانه کبوترخانه',l5:'بدون اینترنت کار می‌کند',q1:'اشتراک دارد؟',a1:'نه. یک کبوترخانه و ۱۰ جفت رایگان است؛ نسخه کامل را یک بار می‌خری.',q2:'دستیارم حساب‌هایم را می‌بیند؟',a2:'نه. فقط صاحب کبوترخانه حساب‌ها را می‌بیند.',andr:'تیتان الان برای آیفون است. نسخه اندروید به‌زودی می‌آید.',btn2:'همین حالا تیتان را بگیر',support:'پشتیبانی',privacy:'حریم خصوصی'},
+hi:{n:'हिन्दी',title:'टाइटन — कबूतर लॉफ्ट मैनेजर',hl:'काग़ज़ के रजिस्टर को अलविदा',sub:'हर पक्षी छल्ले, माँ, बाप और खाने के साथ, और वंशावली एक टैप पर।',btn:'App Store से डाउनलोड करें',price:'10 जोड़े मुफ़्त • पूरा वर्ज़न एक बार की ख़रीद, कोई सब्सक्रिप्शन नहीं',note:'iPhone के लिए — मुफ़्त',l1:'हर पक्षी को छल्ले के नंबर, रंग और खाने से दर्ज करें',l2:'वंश वृक्ष, और रिश्तेदारों की जोड़ी से पहले चेतावनी',l3:'अंडे, चूज़े, वज़न और रिमाइंडर के साथ दवाइयाँ',l4:'आपका सहायक चूज़े और दवाइयाँ अपनी भाषा में दर्ज करता है और आपका हिसाब नहीं देखता',l6:'लॉफ्ट की महीने की आमदनी और ख़र्च',l5:'बिना इंटरनेट के चलता है',q1:'क्या सब्सक्रिप्शन है?',a1:'नहीं। एक लॉफ्ट और 10 जोड़े मुफ़्त; पूरा वर्ज़न एक बार ख़रीदें।',q2:'क्या सहायक मेरा हिसाब देख सकता है?',a2:'नहीं। हिसाब सिर्फ़ लॉफ्ट का मालिक देखता है।',andr:'टाइटन अभी iPhone पर है। Android वर्ज़न जल्द आ रहा है।',btn2:'अभी टाइटन पाएँ',support:'सहायता',privacy:'गोपनीयता नीति'},
+bn:{n:'বাংলা',title:'টাইটান — কবুতর লফট ম্যানেজার',hl:'কাগজের খাতাকে বিদায়',sub:'প্রতিটি পাখি রিং, বাবা, মা আর খোপসহ, বংশতালিকা এক ট্যাপে।',btn:'App Store থেকে ডাউনলোড করুন',price:'১০ জোড়া ফ্রি • পুরো ভার্সন একবারের কেনা, কোনো সাবস্ক্রিপশন নেই',note:'iPhone-এর জন্য — বিনামূল্যে',l1:'প্রতিটি পাখি রিং নম্বর, রং আর খোপ দিয়ে লিখুন',l2:'বংশবৃক্ষ, আর আত্মীয় জোড়া দেওয়ার আগে সতর্কতা',l3:'ডিম, বাচ্চা, ওজন আর রিমাইন্ডারসহ ওষুধ',l4:'আপনার সহকারী বাচ্চা ফোটা আর ওষুধ নিজের ভাষায় লেখে, আপনার হিসাব দেখে না',l6:'লফটের মাসিক আয় আর খরচ',l5:'ইন্টারনেট ছাড়াই চলে',q1:'সাবস্ক্রিপশন আছে?',a1:'না। একটি লফট আর ১০ জোড়া ফ্রি; পুরো ভার্সন একবার কিনুন।',q2:'সহকারী কি আমার হিসাব দেখতে পায়?',a2:'না। হিসাব শুধু লফটের মালিক দেখে।',andr:'টাইটান এখন iPhone-এ। Android ভার্সন শিগগিরই আসছে।',btn2:'এখনই টাইটান নিন',support:'সহায়তা',privacy:'গোপনীয়তা নীতি'}
 };
 function pick(){
   var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
@@ -61,12 +108,14 @@ function apply(c){
   document.documentElement.lang=c;document.documentElement.dir=d;document.title=t.title;
   var els=document.querySelectorAll('[data-k]');
   for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-k');if(t[k])els[i].textContent=t[k];}
-  document.querySelector('h1').textContent=c==='ar'?'تيتان Titan Loft':'Titan Loft';
   document.getElementById('lang').value=c;
 }
 var sel=document.getElementById('lang');
 for(var c in T){var o=document.createElement('option');o.value=c;o.textContent=T[c].n;sel.appendChild(o);}
 sel.onchange=function(){apply(sel.value);};
 apply(pick());
+if(/Android/i.test(navigator.userAgent)){document.getElementById('andr').style.display='block';}
+var cta=document.getElementById('cta'),bar=document.getElementById('bar');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){bar.classList.toggle('on',!e[0].isIntersecting);}).observe(cta);}
 </script>
 </body></html>
